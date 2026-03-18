@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPBD Wegwijzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tree-container">
+        <header id="intro">
+            <h1><a href="index.html">GACS:</a></h1>
+            <p >Deze tool helpt u bij het checken of u moet voldoen aan de eisen voor <strong>Gebouw Automatisering en Controle Systeem</strong> (GACS). Het is een interactieve aanvulling op het volledige onderzoeksverslag.</p>
+            <p style="font-size: 0.8rem; font-style: italic; color: #555;"> Belangrijk: Dit is een versimpelde versie. In de praktijk kunnen uitzonderingen gelden. Deze beslissingsboom bepaalt of het GACS relevant of verplicht is.</p>
+        </header>
+
+        <section id="step-1" class="step active">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Gaat het om een niet-woongebouw / utiliteitsgebouw?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'step-2-ja')">Ja</button>
+                    <button onclick="next(this, 'res-nee')">Nee</button>
+                </div>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-nee" class="step">
+            <div class="result-card-no">
+                <h2>Er geld geen plicht voor deze gebouwen</h2>
+                <ul>
+                    <li>Gebouwen met een woon(zorg)functie of vergelijkbaar voor meer dan 50% van het oppervlak</li>
+                    <li>Ruimten met een binnentemperatuur onder 15 graden Celsius of die alleen vorstvrij worden gehouden</li>
+                    <li>Gebouwen die eigendom zijn van de strijdkrachten</li>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="step-2-ja" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Wat is het relevante nominale vermogen van het verwarmings- en airconditioningsysteem?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-meer-290')"><strong>Meer</strong> dan 290kW</button>
+                    <button onclick="next(this, 'res-meer-70')"><strong>Meer</strong> dan 70kW</button>
+                    <button onclick="next(this, 'res-minder-70')"><strong>Minder</strong> dan 70kW</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-meer-290" class="step">
+            <div class="result-card">
+                <h2>Klimaatsysteem >290kW</h2>
+                <ul>
+                    <li>Vanaf 1 jan 2026: is een Gebouw Automatisering en Controle Systeem (GACS) verplicht.</li>
+                </ul>
+                <button onclick="next(this, 'step-2-vervolgstap1')">Vervolgstappen</button>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-meer-70" class="step">
+            <div class="result-card">
+                <h2>Klimaatsysteem >70kW</h2>
+                <ul>
+                    <li>Vanaf 1 jan 2030: is een Gebouw Automatisering en Controle Systeem (GACS) verplicht.</li>
+                    <p style="color: #999;">Let op: vanaf 1 jan 2026 geldt deze plicht al vanaf een klimaatsysteem >290 kW</p>
+                </ul>
+                <button onclick="next(this, 'step-2-vervolgstap1')">Vervolgstappen</button>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-minder-70" class="step">
+            <div class="result-card-no">
+                <h2>Klimaatsysteem ≤70kW</h2>
+                <ul>
+                    <li>Een GACS is niet verplicht en er zijn, per 17 maart 2026, ook geen toekomstige plichtigen aangekondigd.</li>
+                    <p style="color: #999;">Let op: vanaf 1 jan 2026 geldt deze plicht wel voor een klimaatsysteem >290 kW. En vanaf 1 januari 2030 voor een klimaatsysteem >70 kW</p>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <!-- Vervolgstappen -->
+
+        <section id="step-2-vervolgstap1" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Is er al een gebouwbeheersysteem / regelsysteem aanwezig?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'step-2-vervolgstap2')">Ja</button>
+                    <button onclick="next(this, 'res-vervolgstap-niet-voldoet')">Nee / Onbekend</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="step-2-vervolgstap2" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Is al aangetoont dat het systeem voldoet aan de GACS-eisen?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-vervolgstap-voldoet')">Ja</button>
+                    <button onclick="next(this, 'res-vervolgstap-niet-voldoet')">Nee / Onbekend</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-vervolgstap-niet-voldoet" class="step">
+            <div class="result-card">
+                <h2>Voldoet niet aan GACS-eisen</h2>
+                <ul>
+                    <li>Technische aanpassingen of specialistische beoordelingen nodig.</li>
+                    <li>Je kunt je eigen ontwerp gemakkelijk testen op GACS-eisen via de <a href="https://www.rvo.nl/sites/default/files/2024-01/checklist-technische-eisen-gacs-v3.pdf">RVO GACS checklijst</a>.</li>
+                    <li>Voor een officiëlere validatie van je ontwerp, kan de NEN-EN-ISO 52120 gebruikt worden.</li>
+                    <li>Voor een uitgebreide beoordeling of advies, neem contact op met een gespecialiseerde adviseur.</li>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-vervolgstap-voldoet" class="step">
+            <div class="result-card">
+                <h2>Geen acties nodig</h2>
+                <ul>
+                    <li>Het gebouw is waarschijnlijk al GACS-conform</li>
+                    <p style="color: #999;">Let op: als het gebouw niet GACS-conform is, dan ben je in overtreding van de wet en riskeren eigenaren boetes of een last onder dwangsom.</p>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+    <script>
+        function next(btn, nextId) {
+            const currentStep = btn.closest('.step');
+            
+            // Markeer knop en maak vorige stap transparant
+            btn.classList.add('selected');
+            currentStep.classList.add('past');
+
+            // Toon de volgende stap
+            const nextStep = document.getElementById(nextId);
+            nextStep.classList.add('active');
+
+            // Scroll zachtjes naar de nieuwe stap
+            setTimeout(() => {
+                nextStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+        
+        function goBack(linkElement) {
+            // 1. Zoek de huidige stap
+            const currentStep = linkElement.closest('.step');
+
+            // 2. Zoek de stap die de gebruiker hiervóór heeft ingevuld 
+            // (het laatste element met de class 'past')
+            const allSteps = Array.from(document.querySelectorAll('.step'));
+            const pastSteps = allSteps.filter(s => s.classList.contains('past'));
+            const previousStep = pastSteps[pastSteps.length - 1];
+
+            if (previousStep) {
+                // 3. Maak de huidige stap onzichtbaar en reset hem
+                currentStep.classList.remove('active', 'past');
+                currentStep.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+            
+                // 4. Maak de vorige stap weer actief (niet meer transparant)
+                previousStep.classList.remove('past');
+                previousStep.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
+
+                // 5. Scroll terug
+                previousStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
+</body>
+</html>

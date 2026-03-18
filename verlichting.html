@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPBD Wegwijzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tree-container">
+        <header id="intro">
+            <h1><a href="index.html">Verlichting:</a></h1>
+            <p>Deze tool helpt u bij het vinden van de eisen voor <strong>verlichting</strong>. De verplichtingen voor verlichting zijn, per 17 maart 2026, nog niet volledig overgenomen in het Nederlandse Bbl wetgeving. Dit is een interactieve aanvulling op het volledige onderzoeksverslag.</p>
+            <p style="font-size: 0.8rem; font-style: italic; color: #555;"> Belangrijk: Dit is een versimpelde versie. In de praktijk kunnen uitzonderingen gelden.</p>
+        </header>
+
+        <section id="step-1" class="step active">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Wat is het relevante nominale vermogen van het verwarmings- en airconditioningsysteem?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-meer-290')"><strong>Meer</strong> dan 290kW</button>
+                    <button onclick="next(this, 'res-meer-70')"><strong>Meer</strong> dan 70kW</button>
+                    <button onclick="next(this, 'res-minder-70')"><strong>Minder</strong> dan 70kW</button>
+                </div>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-minder-70" class="step">
+            <div class="result-card-no">
+                <h2>Er geld geen plicht voor deze gebouwen</h2>
+                <ul>
+                    <li>Een verplichte automatische verlichting geldt per 17 maart 2026 niet voor gebouwen met een relevant nominale vermogen van minder dan of gelijk aan 70kW.</li>
+                    <li>Er zijn op dit moment ook geen toekomstige plichtigen aangekondigd.</li>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-meer-290" class="step">
+            <div class="result-card">
+                <h2>Automatische verlichting verplicht</h2>
+                <ul>
+                    <li>Vanaf <strong>1 jan 2028</strong> is een systeem voor automatische verlichting verplicht.</li>
+                    <p style="color: #999;">Let op: per 18 maart 2026 zijn de verlichtingseisen nog niet in de Nederlandse wetgeving opgenomen. Deze eis staat momenteel alleen in de Europese richtlijn (EPBD).</p>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-meer-70" class="step">
+            <div class="result-card">
+                <h2>Automatische verlichting verplicht</h2>
+                <ul>
+                    <li>Vanaf <strong>1 jan 2030</strong> is een systeem voor automatische verlichting verplicht.</li>
+                    <p style="color: #999;">Let op: per 18 maart 2026 zijn de verlichtingseisen nog niet in de Nederlandse wetgeving opgenomen. Deze eis staat momenteel alleen in de Europese richtlijn (EPBD).</p>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+    <script>
+        function next(btn, nextId) {
+            const currentStep = btn.closest('.step');
+            
+            // Markeer knop en maak vorige stap transparant
+            btn.classList.add('selected');
+            currentStep.classList.add('past');
+
+            // Toon de volgende stap
+            const nextStep = document.getElementById(nextId);
+            nextStep.classList.add('active');
+
+            // Scroll zachtjes naar de nieuwe stap
+            setTimeout(() => {
+                nextStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>

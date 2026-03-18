@@ -10,7 +10,9 @@ body {
     background-color: var(--bg);
     margin: 0;
     scroll-behavior: smooth;
-
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 #tree-container {
@@ -18,6 +20,7 @@ body {
     flex-direction: column;
     align-items: center;
     padding: 60px 20px 200px 20px;
+    flex: 1 0 auto;
 }
 
 h1 { 
@@ -26,6 +29,8 @@ h1 {
     margin-bottom: 1.5rem; 
     text-align: center;
 }
+h1 a { text-decoration: none; color: inherit; display: inline-block;}
+h1 a :hover { text-decoration: underline; }
 
 #intro p { 
     color: #444; 
@@ -109,9 +114,12 @@ button.selected { background: var(--primary); color: white; }
     border-left: 12px solid var(--accent);
     box-shadow: 0 15px 40px rgba(0,0,0,0.15);
 }
+.result-card-no { background: #fff; padding: 40px; border-radius: 25px;
+    border-left: 12px solid red;
+}
 
 .back-link {
-    display: block;      /* Zorgt dat we breedte/uitlijning kunnen gebruiken */
+    display: block;      /* Zorgt dat de breedte/uitlijning kunt gebruiken */
     text-align: left;   
     margin-top: 15px;    
     color: #888;         
@@ -123,10 +131,115 @@ button.selected { background: var(--primary); color: white; }
     color: var(--primary);
 }
 
+.home-link { /* Knop om terug naar de hoofdpagina te gaan */
+    flex: 1;
+    padding: 18px 12px;
+    background: white;
+    color: #999;
+    border-radius: 18px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    font-size: 15px;
+    border: 2px solid #999;
+    transition: 0.3s;
+}
+
+.home-link:hover {
+    background: #999; color: white; 
+}
+
+/* Footer (onderin de pagina) */
+.footer{
+    background-color: rgba(24, 68, 58, 0.076);
+    border-top: 1px solid var(--primary);
+    padding: 20px 20px;
+    padding-bottom: 10px;
+    margin-top: 50px;
+    color: var(--primary);
+    font-size: 0.9rem;
+}
+
+.footer-opties {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-text h3 { font-size: 1.1rem; margin-bottom: 15px; color: var(--primary);}
+
+.footer-text ul{ list-style: none; padding: 0; }
+.footer-text ul li { margin-bottom: 7px;}
+.footer-text a { color: var(--primary); text-decoration: underline;}
+.footer-text a:hover { color: var(--accent); }
+
+.footer-themas { display: flex; gap: 15px; }
+.footer-themas ul{ margin-top: 0px; }
+
+.copyright { text-align: center; margin-top: 10px; opacity: 0.6; font-style: italic;}
+
+
+
 
 .result-card h2 { color: var(--accent); margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
 .result-card ul { padding-left: 20px; }
 .result-card li { margin-bottom: 12px; line-height: 1.5; font-size: 16px; }
 
-.reset-btn { margin-top: 20px; border-color: #999; color: #666; flex: none; width: auto; }
-.reset-btn:hover { background: #999; color: white; }
+.result-card-no h2 { color: red; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+.result-card-no li { margin-bottom: 12px; line-height: 1.5; font-size: 16px; }
+
+.reset-btn { margin-top: 20px; border-color: var(--primary); color: var(--primary); flex: none; width: auto; }
+.reset-btn:hover { background: var(--primary); color: white; }
+
+
+/* RESULT CARD Thema's keuze */
+#res-themas .result-card li a { 
+    text-decoration: none;
+    color: var(--primary);
+    margin-bottom: 12px; 
+    line-height: 1.5; 
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 2px solid var(--primary);
+    border-radius: 15px;
+    cursor: pointer;
+    user-select: none;
+    transition: ease 0.3s;
+} 
+#res-themas .result-card li a:hover { background: var(--primary); color: white; }
+
+
+
+
+/* Responsive aanpassingen voor mobiel */
+@media (max-width: 600px) {
+    h1 { 
+        font-size: 1.8rem; /* titel iets kleiner*/
+    }
+
+    #tree-container {
+        padding: 30px 15px 100px 15px; /* Minder witruimte aan de zijkanten */
+    }
+
+    .question-box, .result-card, .result-card-no {
+        padding: 20px; 
+    }
+
+    button, .home-link {
+        width: 100%; 
+        box-sizing: border-box;
+    }
+
+    #res-themas .result-card li a {
+        display: block; 
+        text-align: center;
+    }
+
+    .footer {
+        flex-direction: column;
+        padding: 10px 20px;
+    }
+}

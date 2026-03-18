@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPBD Wegwijzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tree-container">
+        <header id="intro">
+            <h1><a href="index.html">Zonne-energie (PV installaties):</a></h1>
+            <p>Deze tool helpt u bij het checken of u moet voldoen aan de eisen voor <strong>Zonne-energie </strong>(PV installaties). Het is een interactieve aanvulling op het volledige onderzoeksverslag.</p>
+            <p style="font-size: 0.8rem; font-style: italic; color: #555;"> Belangrijk: Dit is een versimpelde versie. In de praktijk kunnen uitzonderingen gelden, zoals de 10 jaar terugverdientijd, constructieve veiligheid en aansluiting op een warmtenet. Daarnaast zijn de definitieve technische invulling in de Nederlandse wetgeving nog in ontwikkeling.</p>
+        </header>
+
+        <section id="step-1" class="step active">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Wat is de status van het gebouw?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-nieuwbouw')">Nieuwbouw </button>
+                    <button onclick="next(this, 'step-2-ingrijpend')">Ingrijpende renovatie / dakwerk </button>
+                    <button onclick="next(this, 'step-2-bestaand')">Bestaande bouw (geen plannen)</button>
+
+                </div>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="step-2-ingrijpend" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Wat is de gebruiksoppervlakte (GO)?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-ingrijpend-meer')">Meer dan 500 m²</button>
+                    <button onclick="next(this, 'res-ingrijpend-minder')">Minder dan 500 m²</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="step-2-bestaand" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Type gebouw</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-overheid')">Overheidsgebouw</button>
+                    <button onclick="next(this, 'res-ander')">ander</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-nieuwbouw" class="step">
+            <div class="result-card">
+                <h2>Eisen: Bestaande Niet-woongebouwen</h2>
+                <ul>
+                    <li><p><strong>31 december 2026:</strong> Zonne-energie verplicht op alle nieuwe openbare en niet-woongebouwen (> 250 m²)</p></li>
+                    <li><p><strong>31 december 2029:</strong> Zonne-energie verplicht op alle nieuwe woongebouwen en nieuwe overdekte parkeergelegenheden.</p></li>
+                    <p style="color: #999;">Let op: het gaat hier om gebruiksoppervlakte van het gebouw.</p>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-ingrijpend-meer" class="step">
+            <div class="result-card">
+                <h2>Eisen: bestaande niet-woongebouwen > 500 m²</h2>
+                <ul>
+                    <li><p><strong>31 december 2027:</strong> Zonne-energie verplicht.</li>
+                    <p style="color: #999;">Let op: het gaat hier om gebruiksoppervlakte van het gebouw.</p>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-ingrijpend-minder" class="step">
+            <div class="result-card-no">
+                <h2>Eisen: bestaande niet-woongebouwen < 500 m²</h2>
+                <ul>
+                    <li>Geen directe plicht.</li>
+                    <p style="color: #999;">Let op: het gaat hier om gebruiksoppervlakte van uw gebouw. Deze informatie is gebaseerd op de regelgeving per 18 maart 2026.</p>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-overheid" class="step">
+            <div class="result-card">
+                <h2>Bestaand overheidsgebouw:</h2>
+                <li><p><strong>31 december 2027:</strong> Zonne-energie verplicht op bestaande overheidsgebouwen > 2 000 m² </p></li>
+                <li><p><strong>31 december 2028:</strong> Zonne-energie verplicht op bestaande overheidsgebouwen > 750 m² </p></li>
+                <li><p><strong>31 december 2030:</strong> Zonne-energie verplicht op bestaande overheidsgebouwen > 250 m² </p></li>
+                <p style="color: #999;">Let op: het gaat hier om gebruiksoppervlakte van het gebouw.</p>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-ander" class="step">
+            <div class="result-card-no">
+                <h2>Geen eisen:</h2>
+                <li><p>Zolang er <strong>geen</strong> ingrijpende renovatie of dakwerkzaamheden zijn gepland na 31 december 2027 met een gebruiksoppervlakte van meer dan 500 m².</p></li>
+                <li><p>Als dit <strong>wel</strong> het geval is moet er voldaan worden aan de nieuwe eisen.</p></li>
+                <p style="color: #999;">Let op: het gaat hier om gebruiksoppervlakte van het gebouw.</p>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function next(btn, nextId) {
+            const currentStep = btn.closest('.step');
+            
+            // Markeer knop en maak vorige stap transparant
+            btn.classList.add('selected');
+            currentStep.classList.add('past');
+
+            // Toon de volgende stap
+            const nextStep = document.getElementById(nextId);
+            nextStep.classList.add('active');
+
+            // Scroll zachtjes naar de nieuwe stap
+            setTimeout(() => {
+                nextStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+        
+        function goBack(linkElement) {
+            // 1. Zoek de huidige stap
+            const currentStep = linkElement.closest('.step');
+
+            // 2. Zoek de stap die de gebruiker hiervóór heeft ingevuld 
+            // (het laatste element met de class 'past')
+            const allSteps = Array.from(document.querySelectorAll('.step'));
+            const pastSteps = allSteps.filter(s => s.classList.contains('past'));
+            const previousStep = pastSteps[pastSteps.length - 1];
+
+            if (previousStep) {
+                // 3. Maak de huidige stap onzichtbaar en reset hem
+                currentStep.classList.remove('active', 'past');
+                currentStep.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+            
+                // 4. Maak de vorige stap weer actief (niet meer transparant)
+                previousStep.classList.remove('past');
+                previousStep.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
+
+                // 5. Scroll terug
+                previousStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
+</body>
+</html>

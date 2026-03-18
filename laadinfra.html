@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPBD Wegwijzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tree-container">
+        <header id="intro">
+            <h1><a href="index.html">Laadinfrastructuur en fietsparkeren:</a></h1>
+            <p >Deze tool helpt u bij het vinden van de eisen voor <strong>laadinfrastructuur en fietsparkeren</strong>. Het is een interactieve aanvulling op het volledige onderzoeksverslag.</p>
+            <p style="font-size: 0.8rem; font-style: italic; color: #555;"> Belangrijk: Dit is een versimpelde versie. In de praktijk kunnen uitzonderingen gelden, zoals de 10% kostengrens bij renovatie of specifieke gemeentelijke versoepelingen.</p>
+        </header>
+
+        <section id="step-1" class="step active">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Wat is de status van het gebouw?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'step-2-nieuw')">Nieuwbouw en ingrijpend gerenoveerde gebouwen</button>
+                    <button onclick="next(this, 'step-2-bestaand')">Bestaande bouw</button>
+                </div>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="step-2-nieuw" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Om welk type gebouw gaat het?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-nieuw-nietwoon')">Niet-woongebouw met meer dan 5 parkeerplaatsen</button>
+                    <button onclick="next(this, 'res-nieuw-woon')">Woongebouw met meer dan 3 parkeerplaatsen</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="step-2-bestaand" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Hoeveel parkeerplaatsen zijn er?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-bestaand-20')">Niet-woongebouw met <strong>meer</strong> dan 20 parkeerplaatsen</button>
+                    <button onclick="next(this, 'res-nietbestaand-20')">Niet-woongebouw met <strong>minder</strong> dan 20 parkeerplaatsen</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-nieuw-nietwoon" class="step">
+            <div class="result-card">
+                <h2>Eisen: Nieuwbouw Niet-woongebouw</h2>
+                <ul>
+                    <li>Minimaal 1 laadpunt per 5 parkeerplaatsen.</li>
+                    <li>Kantoorgebouwen: minimaal 1 laadpunt per 2 parkeerplaatsen.</li>
+                    <li>Voorbekabeling voor ≥50% van de parkeerplaatsen, leidingdoorvoeren voor de rest.</li>
+                    <li>Fietsparkeerplaatsen voor ≥15% van de gemiddelde of 10% van de totale gebruikerscapaciteit.</li>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-nieuw-woon" class="step">
+            <div class="result-card">
+                <h2>Eisen: Nieuwbouw Woongebouw</h2>
+                <ul>
+                    <li>Voorbekabeling voor ≥50% van de parkeerplaatsen, leidingdoorvoeren voor de rest.</li>
+                    <li>Nieuwbouw: minimaal 1 laadpunt.</li>
+                    <li>Minimaal 2 fietsparkeerplaatsen per woning.</li>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-bestaand-20" class="step">
+            <div class="result-card">
+                <h2>Eisen: Bestaande Niet-woongebouwen</h2>
+                <ul>
+                    <li>Vanaf 1 jan 2025: minimaal 1 laadpunt.</li>
+                    <li>Vanaf 1 jan 2027: minimaal 1 laadpunt per 10 parkeerplaatsen, of leidingdoorvoeren voor ≥50%.</li>
+                    <li>Vanaf 1 jan 2033 (overheidsgebouwen): voorbekabeling voor ≥50% van de parkeerplaatsen.</li>
+                    <li>Fietsparkeerplaatsen voor ≥15% van de gemiddelde of 10% van de totale gebruikerscapaciteit.</li>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+        <section id="res-nietbestaand-20" class="step">
+            <div class="result-card-no">
+                <h2>Er zijn per 12 maart 2026 nog geen eisen voor deze categorie.</h2>
+                <p>Betrefende: Gebouwen die in hun huidige staat blijven en niet worden verbouwd</p>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function next(btn, nextId) {
+            const currentStep = btn.closest('.step');
+            
+            // Markeer knop en maak vorige stap transparant
+            btn.classList.add('selected');
+            currentStep.classList.add('past');
+
+            // Toon de volgende stap
+            const nextStep = document.getElementById(nextId);
+            nextStep.classList.add('active');
+
+            // Scroll zachtjes naar de nieuwe stap
+            setTimeout(() => {
+                nextStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+        
+        function goBack(linkElement) {
+            // 1. Zoek de huidige stap
+            const currentStep = linkElement.closest('.step');
+
+            // 2. Zoek de stap die de gebruiker hiervóór heeft ingevuld 
+            // (het laatste element met de class 'past')
+            const allSteps = Array.from(document.querySelectorAll('.step'));
+            const pastSteps = allSteps.filter(s => s.classList.contains('past'));
+            const previousStep = pastSteps[pastSteps.length - 1];
+
+            if (previousStep) {
+                // 3. Maak de huidige stap onzichtbaar en reset hem
+                currentStep.classList.remove('active', 'past');
+                currentStep.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+            
+                // 4. Maak de vorige stap weer actief (niet meer transparant)
+                previousStep.classList.remove('past');
+                previousStep.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
+
+                // 5. Scroll terug
+                previousStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
+</body>
+</html>

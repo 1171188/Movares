@@ -9,51 +9,265 @@
 <body>
     <div id="tree-container">
         <header id="intro">
-            <h1><a href="index.html">Nieuwe energielabel</a></h1>
-            <p>Deze pagina bied u informatie over de <strong>nieuwe energielabel</strong> zoals aangegeven in de EPBD. Het is een aanvulling op het volledige onderzoeksverslag¹. Deze website bevat informatie dat beschikbaar was tot en met 17 maart 2026</p>
-            <p style="font-size: 0.8rem; font-style: italic; color: #555;"> Belangrijk: Dit is een versimpelde versie. In de praktijk kunnen uitzonderingen gelden.</p>
+            <h1><a href="index.html">Emissievrij:</a></h1>
+            <p>Deze tool helpt u bij het bepalen welke regels uit het thema <strong>emissievrij / Zero Emission Buildings (ZEB)</strong> relevant zijn voor uw project. Het is een  interactieve aanvulling op het volledige onderzoeksverslag.</p>
+            <p style="font-size: 0.8rem; font-style: italic; color: #555;"> Belangrijk: Dit is een versimpelde versie. In de praktijk kunnen uitzonderingen gelden. Deze beslisboom bepaalt vooral welke emissievrije route relevant is.</p>
         </header>
 
+            <section id="step-1" class="step active">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Gaat het om een nieuwbouw of bestaande bouw?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'step-2-nieuwbouw')">Nieuwbouw</button>
+                    <button onclick="next(this, 'step-2-bestaand')">Bestaande bouw</button>
+                </div>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="step-2-nieuwbouw" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Is het een gebouw van een overheidsinstantie?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'step-3-overheid')">ja</button>
+                    <button onclick="next(this, 'step-3-geen-overheid')">nee</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="step-2-bestaand" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Gaat het om een utiliteitsgebouw?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'step-3-utiliteit')">ja</button>
+                    <button onclick="next(this, 'res-bestaand-wonen')">nee</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <!--    Overheidsgebouw  -->
+        <section id="step-3-overheid" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Ligt de relevante datum op of na 1 januari 2028?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-zeb-overheid-verplicht')">ja</button>
+                    <button onclick="next(this, 'res-zeb-overheid-voorbereiden')">nee</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-zeb-overheid-verplicht" class="step">
             <div class="result-card">
-                <h2>In 2030 komt er een nieuwe indeling van het energielabel voor gebouwen</h2>
-                <ul style="margin-bottom: 40px;">
-                    <li>De huidige hoogste energielabelklassen (A+ tot en met A+++++) komen dan te vervallen.</li>
-                    <li>Tegelijk komt er een gemoderniseerde methode om het energielabel te bepalen, die loopt van A tot en met G.</li>
-                    <li>Deze geeft een beter beeld van het energieverbruik en de energieprestatie van een gebouw.</li>
+                <h2>ZEB verplicht voor nieuwbouw van overheidsinstanties</h2>
+                <ul>
+                    <li><p>Vanaf <strong>1 januari 2028:</strong> is een emissievrij gebouw verplicht voor nieuwe gebouwen van overheidsinstanties.</p></li>
+                    <p style="margin-bottom: 2px;">Dit houd in dat het gebouw:</p>
+                    <div style="margin-left: 30px;">
+                        <li>veroorzaakt geen koolstofemissies uit fossiele brandstoffen.</li>
+                        <li>geen of zeer weinig operationele broeikasgasemissies genereert.</li>
+                        <li>een zeer hoge energieprestatie heeft.</li>
+                        <li>geen of zeer weinig energie nodig heeft.</li>
+                    </div>
                 </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
                 <a href="index.html" class="home-link">Alle opties</a>
             </div>
-    </div>
-    <footer>
-        <div class="footer">
-            <div class="footer-opties">
-                <div class="footer-text">
-                    <h3>Bronnen & documenten:</h3>
-                    <ul>
-                        <li><a href="bronnen.html">Zie alle bronnen</a></li>
-                        <li><a href="">¹Onderzoeksverslag</a></li>
-                        <li><a href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=OJ%3AL_202401275">Officiele EPBD IV document</a></li>
-                    </ul>
-                </div>
-                <div class="footer-text">
-                    <h3>Thema's:</h3>
-                    <div class="footer-themas">
-                        <ul>
-                            <li><a href="gacs.html">GACS</a></li>
-                            <li><a href="verlichting.html">Verlichting</a></li>
-                            <li><a href="zonne-energie.html">Zonne-energie (PV installaties)</a></li>
-                            <li><a href="laadinfra.html">Laad- en fietsinfrastructuur</a></li>
-                        </ul>
-                        <ul>
-                            <li><a href="emissievrij.html">Emissievrij</a></li>
-                            <li><a href="minimumnormen.html">MEPS</a></li>
-                            <li><a href="energielabel.html">Energielabel</a></li>
-                        </ul>
-                    </div>
-                </div>
+        </section>
+
+        <section id="res-zeb-overheid-voorbereiden" class="step">
+            <div class="result-card-no">
+                <h2>Nog niet verplicht, voorbereiding wel aangeraden</h2>
+                <ul>
+                    <li><p>Vanaf <strong>1 januari 2028:</strong> is een emissievrij gebouw verplicht voor nieuwe gebouwen van overheidsinstanties.</p></li>
+                    <li>Dit gebouw valt daar nog niet direct onder, maar het kan handig zijn om het ondwerp nu al toekomst bestendig te maken.</li>
+                    <li>Denk hierbij aan: fossiele brandstoffen, efficiënte installaties, lage energiebehoefte en ruimte voor hernieuwbare opwek.</li>
+                </ul>
+                <p style="color: #999;">Tip: het is altijd handig om dit met de opdrachtgever te bespreken.</p>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
             </div>
-            <p class="copyright">&copy; 2026 EPBD Wegwijzer - Bijgewerkt tot 17 maart 2026</p>
-        </div>
-    </footer>
+        </section>
+
+
+        <!--    Geen overheidsgebouw  -->
+        <section id="step-3-geen-overheid" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Ligt de relevante datum op of na 1 januari 2030?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-zeb-algemeen-verplicht')">ja</button>
+                    <button onclick="next(this, 'res-zeb-algemeen-voorbereiden')">nee</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-zeb-algemeen-verplicht" class="step">
+            <div class="result-card">
+                <h2>ZEB verplicht voor nieuwbouw van overheidsinstanties</h2>
+                <ul>
+                    <li><p>Vanaf <strong>1 januari 2030:</strong> is een emissievrij gebouw verplicht voor alle nieuwe gebouwen.</p></li>
+                    <p style="margin-bottom: 2px;">Dit houd in dat het gebouw:</p>
+                    <div style="margin-left: 30px;">
+                        <li>veroorzaakt geen koolstofemissies uit fossiele brandstoffen.</li>
+                        <li>geen of zeer weinig operationele broeikasgasemissies genereert.</li>
+                        <li>een zeer hoge energieprestatie heeft.</li>
+                        <li>geen of zeer weinig energie nodig heeft.</li>
+                    </div>
+                    <p style="color: #999;">Let op: voor grotere nieuwbouw kan ook de WLC-GWP relevant worden, check de onderzoeksverslag voor meer informatie.</p>
+                </ul>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-zeb-algemeen-voorbereiden" class="step">
+            <div class="result-card-no">
+                <h2>Nog niet verplicht, voorbereiding wel aangeraden</h2>
+                <ul>
+                    <li><p>Vanaf <strong>1 januari 2030:</strong> is een emissievrij gebouw wel verplicht voor nieuwe gebouwen.</p></li>
+                    <li>Dit gebouw valt daar nog niet direct onder, maar het kan handig zijn om het ondwerp nu al toekomst bestendig te maken.</li>
+                    <li>Denk hierbij aan: fossiele brandstoffen, efficiënte installaties, lage energiebehoefte en ruimte voor hernieuwbare opwek.</li>
+                </ul>
+                <p style="color: #999;">Tip: het is altijd handig om dit met de opdrachtgever te bespreken.</p>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+
+        <!--    bestaand gebouw  -->
+        <section id="step-3-utiliteit" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Wat is de relevante datum?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-utiliteit-voor')">Voor 2030</button>
+                    <button onclick="next(this, 'res-utiliteit-na')">Na 2030</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-bestaand-wonen" class="step">
+            <div class="result-card-no">
+                <h2>Geen algemene directe emissievrije- / ZEB-plicht</h2>
+                <ul>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+
+        <section id="res-utiliteit-voor" class="step">
+            <div class="result-card-no">
+                <h2>Er geld geen plicht voor deze gebouwen</h2>
+                <ul>
+                    <li>Daarnaast gelden er ook geen eisen om te voldoen aan minimumnormen voor energieprestaties (MEPS, Minimum Energy Performance Standards)</li>
+                </ul>
+                <p style="color: #999;">Tip: check wat de MEPS-eisen zijn via de knop "Check MEPS"</p>
+                <button onclick="next(this, 'step-vervolgstap1')" class="check-meps">Check MEPS</button>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+            </div>
+        </section>
+
+        <section id="res-utiliteit-na" class="step">
+            <div class="result-card-no">
+                <h2>Geen ZEB‑plicht, maar potentieel wel MEPS‑eisen</h2>
+                <ul>
+                    <li>Check wat de MEPS-eisen zijn via de knop "Check MEPS"</li>
+                </ul>
+                <button onclick="next(this, 'step-vervolgstap1')" class="check-meps">Check MEPS</button>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+            </div>
+        </section>
+
+        <!-- MEPS - vervolgstappen -->
+        <section id="step-vervolgstap1" class="step">
+            <div class="question-box" onclick="goBackTo(this)">
+                <h2>Wat is de relevante datum?</h2>
+                <div class="button-group">
+                    <button onclick="next(this, 'res-vervolgstap-2030')">2030 t/m 2032</button>
+                    <button onclick="next(this, 'res-vervolgstap-2033')">Vanaf 2033</button>
+                </div>
+                <a href="javascript:void(0)" class="back-link" onclick="goBack(this)">← Terug</a>
+            </div>
+            <div class="connector-line"></div>
+        </section>
+
+        <section id="res-vervolgstap-2030" class="step">
+            <div class="result-card">
+                <h2>MEPS potentieel verplicht</h2>
+                <ul>
+                    <li><p><strong>Vanaf 2030</strong> moet de energieprestatie van alle utiliteitsgebouwen beter zijn dan van de slechtst presterende 16% uit 2020.</p></li>
+                </ul>
+                <p style="color: #999;">Let op: Vanaf 2033 moet het beter zijn dan de slechts presterende 26% uit 2020.</p>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+
+        <section id="res-vervolgstap-2033" class="step">
+            <div class="result-card">
+                <h2>MEPS potentieel verplicht</h2>
+                <ul>
+                    <li><p><strong>Vanaf 2033</strong> moet de energieprestatie van alle utiliteitsgebouwen beter zijn dan van de slechtst presterende 26% uit 2020.</p></li>
+                </ul>
+                <button class="reset-btn" onclick="location.reload()">Opnieuw beginnen</button>
+                <a href="index.html" class="home-link">Alle opties</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function next(btn, nextId) {
+            const currentStep = btn.closest('.step');
+            
+            // Markeer knop en maak vorige stap transparant
+            btn.classList.add('selected');
+            currentStep.classList.add('past');
+
+            // Toon de volgende stap
+            const nextStep = document.getElementById(nextId);
+            nextStep.classList.add('active');
+
+            // Scroll zachtjes naar de nieuwe stap
+            setTimeout(() => {
+                nextStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+        
+        function goBack(linkElement) {
+            // 1. Zoek de huidige stap
+            const currentStep = linkElement.closest('.step');
+
+            // 2. Zoek de stap die de gebruiker hiervóór heeft ingevuld 
+            // (het laatste element met de class 'past')
+            const allSteps = Array.from(document.querySelectorAll('.step'));
+            const pastSteps = allSteps.filter(s => s.classList.contains('past'));
+            const previousStep = pastSteps[pastSteps.length - 1];
+
+            if (previousStep) {
+                // 3. Maak de huidige stap onzichtbaar en reset hem
+                currentStep.classList.remove('active', 'past');
+                currentStep.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+            
+                // 4. Maak de vorige stap weer actief (niet meer transparant)
+                previousStep.classList.remove('past');
+                previousStep.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
+
+                // 5. Scroll terug
+                previousStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
 </body>
 </html>

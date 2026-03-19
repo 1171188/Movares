@@ -126,7 +126,6 @@ button.selected { background: var(--primary); color: white; }
     font-weight: bold;
     text-decoration: none;
 }
-
 .back-link:hover {
     color: var(--primary);
 }
@@ -144,7 +143,6 @@ button.selected { background: var(--primary); color: white; }
     border: 2px solid #999;
     transition: 0.3s;
 }
-
 .home-link:hover {
     background: #999; color: white; 
 }
@@ -192,6 +190,9 @@ button.selected { background: var(--primary); color: white; }
 
 .reset-btn { margin-top: 20px; border-color: var(--primary); color: var(--primary); flex: none; width: auto; }
 .reset-btn:hover { background: var(--primary); color: white; }
+
+.check-meps { margin-top: 20px; border-color: var(--accent); color: var(--accent); flex: none; width: auto; }
+.check-meps:hover { background: var(--accent); color: white; }
 
 
 /* RESULT CARD Thema's keuze */
